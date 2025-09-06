@@ -9,6 +9,7 @@ interface IVehicle   {
   brand: string;
   model: string;
   year: number;
+  newcar:boolean;
   price: number;
   location: string;
   baseimage: string;
@@ -47,6 +48,10 @@ const vehicleSchema = new Schema<IVehicle>({
   },
   year: {
     type: Number,
+    required: true
+  },
+  newcar:{
+    type: Boolean,
     required: true
   },
   price: {
