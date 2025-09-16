@@ -2,7 +2,7 @@ import { Schema, model, Document, Types } from 'mongoose';
 
 // 1. Define TypeVehicle type
 type TypeVehicle = 'car' | 'bus' | 'bikemotore';
-
+type pendding = 'accept' | 'pendding' | 'reject';
 // 2. Interface representing the Vehicle document
 interface IVehicle   {
   typevehicle: TypeVehicle;
@@ -15,7 +15,7 @@ interface IVehicle   {
   baseimage: string;
   images: string[];
   description: string;
-  pending: boolean;
+  pending: pendding;
   state:boolean;
   own: Types.ObjectId; // Reference to User
   // Car details
@@ -76,12 +76,13 @@ const vehicleSchema = new Schema<IVehicle>({
     required: true
   },
   pending: {
-    type: Boolean,
-    default: true
+    type: String,
+    enum: ['accept', 'pendding', 'reject'],
+    required: true  
   },
   state:{
     type:Boolean,
-    default:true
+    default:false
   },
   own: {
     type: Schema.Types.ObjectId,

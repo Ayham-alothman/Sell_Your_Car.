@@ -12,9 +12,9 @@ const ValditionDataVehcileForPerson=async (req:Request,res:Response,next:NextFun
         }
         if(!DataIncome.brand||DataIncome.brand.length<3){throw{state:400,message:`do't have brand or name of brand do't found `}}
         if(!DataIncome.model||DataIncome.model.length<2){throw{state:400,message:`do't have model or name of model do't found`}}
-        if( !('newcar' in DataIncome)&& typeof DataIncome.newcar!=`boolean` ){throw {state:400,message:`do't have newcar field for know the vechil new or not`}}
         if(!DataIncome.price&&isNaN(DataIncome.price)){throw{state:400,message:`the price not found or there problem in formate number `}}
         if(!DataIncome.location){throw{state:400,message:`not have filed location`}}
+        if(!DataIncome.year||isNaN(DataIncome.year)){throw{state:400,message:`not have filed year or year not number`}}
         if(!DataIncome.description){throw{state:400,message:`not have filed description`}}
         
         if(DataIncome.typevehicle=='car'){
