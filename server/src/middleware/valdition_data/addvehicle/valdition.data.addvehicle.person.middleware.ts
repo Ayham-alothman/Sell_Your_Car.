@@ -1,6 +1,6 @@
 import { Request,Response,NextFunction } from "express";
 
-import { UploadedFile } from "../../interface/index.interface";
+import { UploadedFile } from "../../../interface/index.interface";
 
 
 const ValditionDataVehcileForPerson=async (req:Request,res:Response,next:NextFunction)=>{

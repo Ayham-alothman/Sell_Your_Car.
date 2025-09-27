@@ -1,8 +1,8 @@
 import { NextFunction,Request,Response } from "express";
-import { CheckPhoneNumberIfExsistBefore } from "../../functions/phone/valditon.phone.exsist.before";
+import { CheckPhoneNumberIfExsistBefore } from "../../../functions/phone/valditon.phone.exsist.before";
 
 
-const ValditionDataSignupViewer=async (req:Request,res:Response,next:NextFunction)=>{
+const ValditionDataSignupPerson=async (req:Request,res:Response,next:NextFunction)=>{
     try{
         if(!req.body.name){throw {state:400,message:`do't have name for signup`}}
         if(req.body.name.length<3){throw {state:400,message:`the name must have 3 chracters or more`}}
@@ -23,4 +23,4 @@ const ValditionDataSignupViewer=async (req:Request,res:Response,next:NextFunctio
     }
 }
 
-export {ValditionDataSignupViewer}
+export {ValditionDataSignupPerson}

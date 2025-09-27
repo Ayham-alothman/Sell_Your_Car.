@@ -5,8 +5,8 @@ import { AuthoriztionPerson } from "../middleware/authorization/authorization.pe
 import { AuthoriztionViewer } from "../middleware/authorization/authorization.viewer.middleware";
 
 import { ValditionSubscriptMiddleware } from "../middleware/subscript/subscript.user.middleware";
-import { ValditionDataVehcileForPerson } from "../middleware/valdition_data/valdition.data.addvehicle.person.middleware";
-import { ValditionDataVehcileForViewer } from "../middleware/valdition_data/valdition.data.addvehicle.viewer.middleware";
+import { ValditionDataVehcileForPerson } from "../middleware/valdition_data/addvehicle/valdition.data.addvehicle.person.middleware";
+import { ValditionDataVehcileForViewer } from "../middleware/valdition_data/addvehicle/valdition.data.addvehicle.viewer.middleware";
 
 import { HandelImagToStore } from "../middleware/handel_image/handel.image.middleware";
 import { HandelGroupofImages } from "../middleware/handel_image/handel.group.image.middleware";
@@ -38,3 +38,5 @@ router.post(
   HandelGroupofImages,
   AddVehicalViewerContollar
 );
+
+export default router;
