@@ -3,6 +3,7 @@ import { Schema, model, Document, Types } from 'mongoose';
 // 1. Define TypeVehicle type
 type TypeVehicle = 'car' | 'bus' | 'bikemotore';
 type pendding = 'accept' | 'pendding' | 'reject';
+type transmission = 'auto' | 'manual' ;
 // 2. Interface representing the Vehicle document
 interface IVehicle   {
   typevehicle: TypeVehicle;
@@ -22,6 +23,9 @@ interface IVehicle   {
   details_car1?: number; // percentage
   details_car2?: number; // percentage
   details_car3?: number; // percentage
+  transmission?: transmission;
+  roofcar?:boolean;
+  innercar?:boolean;
   // Bus details
   details_bus1?: number; // percentage
   details_bus2?: number; // percentage
@@ -93,6 +97,10 @@ const vehicleSchema = new Schema<IVehicle>({
   details_car1: {type:Number,required:false},
   details_car2: {type:Number,required:false},
   details_car3: {type:Number,required:false},
+
+  transmission: {type:String,required:false},
+  roofcar: {type:Boolean,required:false},
+  innercar: {type:Boolean,required:false},
   // Bus details (optional)
   details_bus1: {type:Number,required:false},
   details_bus2: {type:Number,required:false},
